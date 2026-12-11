@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { CheckCircle2, Upload } from 'lucide-react';
+import { CheckCircle2, LoaderCircle, Upload, XCircle } from 'lucide-react';
 import { validatePlayer } from '../utils/validation';
 
 const initial = {
   firstName:'', surname:'', jerseyName:'', jerseyNumber:'', role:'', battingStyle:'', bowlingPreference:'',
-  tShirtSize:'', contactNumber:'', whatsappNumber:'', paymentScreenshot:null,
+  tShirtSize:'', contactNumber:'', email:'', paymentScreenshot:null,
   playerPhoto:null, confirmation:false
 };
 
@@ -12,11 +12,14 @@ export default function PlayerForm({onSubmit,existingPlayers=[]}) {
   const [form,setForm]=useState(initial);
   const [errors,setErrors]=useState({});
   const [success,setSuccess]=useState('');
+  const [submitError,setSubmitError]=useState('');
+  const [validationToast,setValidationToast]=useState('');
+  const [isSubmitting,setIsSubmitting]=useState(false);
 
   const update=(event)=>{
     const {name,value,type,files,checked}=event.target;
     setForm((current)=>{
-      const normalizedValue=['contactNumber','whatsappNumber'].includes(name)?value.replace(/\D/g,'').slice(0,10):value;
+      const normalizedValue=['contactNumber'].includes(name)?value.replace(/\D/g,'').slice(0,10):value;
       let next={...current,[name]:type==='file'?(files?.[0]||null):type==='checkbox'?checked:normalizedValue};
       if(name==='role'){
         if(!['Batsman','All-Rounder','Wicket Keeper'].includes(value)) next.battingStyle='';
@@ -24,6 +27,7 @@ export default function PlayerForm({onSubmit,existingPlayers=[]}) {
       }
       return next;
     });
+    setValidationToast('');
     setErrors((current)=>({...current,[name]:'', ...(name==='role'?{battingStyle:'',bowlingPreference:''}:{})}));
   };
 
@@ -43,23 +47,33 @@ export default function PlayerForm({onSubmit,existingPlayers=[]}) {
 
   const handleSubmit=async(event)=>{
     event.preventDefault();
+    if(isSubmitting) return;
     const found=validatePlayer(form,existingPlayers);
     setErrors(found);
-    if(Object.keys(found).length) return;
+    setSubmitError('');
+    if(Object.keys(found).length){
+      setValidationToast(Object.values(found)[0] || 'Please complete all required fields');
+      return;
+    }
+    setValidationToast('');
+    setIsSubmitting(true);
     try {
       const result=await onSubmit(form);
       setSuccess(result?.id?`Registration successful! Your Player ID is ${result.id}`:'Registration submitted successfully!');
       setForm(initial);
     } catch (error) {
-      setSuccess('');
-      setErrors({form:error.message||'Registration could not be submitted'});
+      setSubmitError(error.message||'Registration could not be submitted. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return <form className="registration-form" onSubmit={handleSubmit} noValidate>
     <div className="registration-progress-banner" aria-label="Registration progress"><div className="stepper-item"><span>01</span><b>Player Details</b></div><i aria-hidden="true">→</i><div className="stepper-item"><span>02</span><b>Cricket Profile</b></div><i aria-hidden="true">→</i><div className="stepper-item"><span>03</span><b>Documents</b></div><i aria-hidden="true">→</i><div className="stepper-item"><span>04</span><b>Submit</b></div></div>
-    {success&&<div className="success-modal-backdrop" role="dialog" aria-modal="true"><div className="success-modal"><div className="success-icon"><CheckCircle2/></div><span className="success-kicker">REGISTRATION COMPLETE</span><h2>You are successfully registered!</h2><p>{success}</p><button type="button" className="btn primary" onClick={()=>setSuccess('')}>Done</button></div></div>}
-    {errors.form&&<div className="error-banner">{errors.form}</div>}
+    {isSubmitting&&<div className="submit-modal-backdrop" role="dialog" aria-modal="true" aria-label="Submitting registration"><div className="submit-modal loading-modal"><LoaderCircle className="loading-spinner"/><span className="success-kicker">PLEASE WAIT</span><h2>Submitting Registration</h2><p>We are securely saving your player details...</p></div></div>}
+    {success&&<div className="submit-modal-backdrop" role="dialog" aria-modal="true"><div className="submit-modal success-modal"><div className="success-icon"><CheckCircle2/></div><span className="success-kicker">REGISTRATION COMPLETE</span><h2>You are successfully registered!</h2><p>{success}</p><button type="button" className="btn primary" onClick={()=>setSuccess('')}>Done</button></div></div>}
+    {(submitError||errors.form)&&<div className="submit-modal-backdrop" role="dialog" aria-modal="true"><div className="submit-modal error-modal"><div className="error-icon"><XCircle/></div><span className="error-kicker">REGISTRATION FAILED</span><h2>Unable to submit</h2><p>{submitError||errors.form}</p><button type="button" className="btn outline" onClick={()=>{setSubmitError('');setErrors(current=>({...current,form:''}))}}>Try Again</button></div></div>}
+    {validationToast&&<div className="validation-toast" role="alert"><div className="validation-toast-icon">!</div><div><b>Check the form</b><span>{validationToast}</span></div><button type="button" aria-label="Close" onClick={()=>setValidationToast('')}>×</button></div>}
 
     <section className="form-section">
       <div className="section-title"><span>01</span><div><h3>Player Information</h3><p>Enter the player's basic details</p></div></div>
@@ -126,7 +140,7 @@ export default function PlayerForm({onSubmit,existingPlayers=[]}) {
       <div className="section-title"><span>03</span><div><h3>Contact Information</h3><p>Provide reachable numbers</p></div></div>
       <div className="form-grid contact-details-grid">
         {field('contactNumber','Contact Number *','tel')}
-        {field('whatsappNumber','WhatsApp Number *','tel')}
+        {field('email','Email ID *','email')}
       </div>
     </section>
 
@@ -141,6 +155,6 @@ export default function PlayerForm({onSubmit,existingPlayers=[]}) {
     <label className="confirm-row"><input type="checkbox" name="confirmation" checked={form.confirmation} onChange={update}/><span>I confirm that the information provided is correct.</span></label>
     <small className="error confirm-error">{errors.confirmation}</small>
 
-    <div className="form-actions"><button type="reset" className="btn outline" onClick={()=>{setForm(initial);setErrors({});setSuccess('');}}>Clear Form</button><button type="submit" className="btn primary">SUBMIT REGISTRATION →</button></div>
+    <div className="form-actions"><button type="reset" className="btn outline" disabled={isSubmitting} onClick={()=>{setForm(initial);setErrors({});setSuccess('');setSubmitError('');}}>Clear Form</button><button type="submit" className="btn primary" disabled={isSubmitting}>{isSubmitting?<><LoaderCircle className="button-spinner"/>Submitting...</>:<>SUBMIT REGISTRATION →</>}</button></div>
   </form>;
 }

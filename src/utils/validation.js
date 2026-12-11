@@ -11,7 +11,7 @@ export const calculateAge = (dob) => {
 
 export function validatePlayer(form, existingPlayers = []) {
   const errors = {};
-  const required = ['firstName','surname','jerseyName','jerseyNumber','role','tShirtSize','contactNumber','whatsappNumber','paymentScreenshot','playerPhoto','confirmation'];
+  const required = ['firstName','surname','jerseyName','jerseyNumber','role','tShirtSize','contactNumber','email','paymentScreenshot','playerPhoto','confirmation'];
 
   required.forEach((field) => {
     if (field === 'confirmation') {
@@ -24,9 +24,6 @@ export function validatePlayer(form, existingPlayers = []) {
   const validateMobile = (value) => /^\d{10}$/.test(String(value).replace(/\D/g,''));
   if (form.contactNumber && !validateMobile(form.contactNumber)) {
     errors.contactNumber = 'Enter a valid 10-digit contact number';
-  }
-  if (form.whatsappNumber && !validateMobile(form.whatsappNumber)) {
-    errors.whatsappNumber = 'Enter a valid 10-digit WhatsApp number';
   }
   if (form.jerseyNumber && (Number(form.jerseyNumber) < 1 || Number(form.jerseyNumber) > 99)) {
     errors.jerseyNumber = 'Jersey number must be from 1 to 99';
@@ -63,6 +60,12 @@ export function validatePlayer(form, existingPlayers = []) {
   if(['Bowler','All-Rounder'].includes(form.role) && !form.bowlingPreference){
     errors.bowlingPreference='Select a bowling preference';
   }
+  if (form.email && !/^\S+@\S+\.\S+$/.test(String(form.email).trim())) {
+    errors.email = 'Enter a valid email address';
+  }
+  if (form.email && existingPlayers.some((player) =>
+    String(player.email || '').trim().toLowerCase() === String(form.email).trim().toLowerCase() && player.id !== form.id
+  )) errors.email = 'A player with this email address is already registered';
 
   return errors;
 }
