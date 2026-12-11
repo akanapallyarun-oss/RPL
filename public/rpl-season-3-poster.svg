@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071a3d"/><stop offset=".48" stop-color="#1262a8"/><stop offset="1" stop-color="#e89a32"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a7"/><stop offset=".35" stop-color="#e5b93e"/><stop offset="1" stop-color="#9d5a08"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e94040"/><stop offset="1" stop-color="#7c1019"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#020817" flood-opacity=".65"/></filter>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#sky)"/>
+  <circle cx="540" cy="430" r="460" fill="#fff" opacity=".06"/>
+  <g opacity=".25" fill="#fff"><circle cx="90" cy="90" r="65"/><circle cx="990" cy="110" r="90"/><circle cx="540" cy="210" r="48"/></g>
+  <!-- stadium lights -->
+  <g fill="#fff"><g transform="translate(55 200)"><rect width="18" height="220" fill="#dfeaff"/><circle cx="9" cy="-10" r="34"/><circle cx="9" cy="-10" r="18" fill="#fff3b0"/></g><g transform="translate(1007 200)"><rect width="18" height="220" fill="#dfeaff"/><circle cx="9" cy="-10" r="34"/><circle cx="9" cy="-10" r="18" fill="#fff3b0"/></g></g>
+  <!-- crowd -->
+  <path d="M0 1120Q110 1070 220 1120T440 1120T660 1120T880 1120T1080 1115V1350H0Z" fill="#071126"/>
+  <g fill="#101e38"><circle cx="40" cy="1090" r="19"/><circle cx="86" cy="1070" r="22"/><circle cx="138" cy="1094" r="18"/><circle cx="188" cy="1066" r="21"/><circle cx="250" cy="1092" r="20"/><circle cx="306" cy="1075" r="23"/><circle cx="366" cy="1098" r="18"/><circle cx="420" cy="1070" r="21"/><circle cx="480" cy="1095" r="20"/><circle cx="548" cy="1068" r="24"/><circle cx="612" cy="1096" r="20"/><circle cx="672" cy="1072" r="22"/><circle cx="732" cy="1094" r="20"/><circle cx="794" cy="1068" r="23"/><circle cx="854" cy="1096" r="19"/><circle cx="916" cy="1072" r="22"/><circle cx="976" cy="1094" r="20"/><circle cx="1038" cy="1068" r="24"/></g>
+  <!-- batsman -->
+  <g filter="url(#shadow)">
+    <ellipse cx="530" cy="500" rx="210" ry="225" fill="#08172f" opacity=".75"/>
+    <circle cx="448" cy="430" r="70" fill="#c9875d"/><path d="M384 414q38-92 130-70l50 54-26 24-38-26-116 18Z" fill="#0b1630"/><path d="M382 500q75-45 140 8l40 170H358Z" fill="#2467b9"/><path d="M405 515l95-15 52 178H372Z" fill="#2d73c5"/><path d="M570 520l100-106 38 38-103 148Z" fill="#c9875d"/><path d="M646 388l142-225 42 24-121 238Z" fill="#f3f0df"/><path d="M764 176l88-39 26 50-74 12Z" fill="#e2aa51"/><rect x="776" y="140" width="125" height="38" rx="10" transform="rotate(-21 776 140)" fill="#d99a42"/>
+  </g>
+  <!-- ball trail -->
+  <path d="M170 650Q470 580 770 650" fill="none" stroke="#f0b944" stroke-width="22" stroke-linecap="round" opacity=".9"/>
+  <path d="M270 690Q555 615 845 682" fill="none" stroke="#e25b32" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+  <circle cx="836" cy="612" r="92" fill="url(#red)" stroke="#ffddb2" stroke-width="8"/><g stroke="#fff" stroke-width="5" opacity=".9"><path d="M770 565q42 32 132 94"/><path d="M768 594q43 29 128 86"/><path d="M778 634q58 19 120 55"/></g>
+  <!-- title shield -->
+  <path d="M120 740H960L920 1040H160Z" fill="#09172c" stroke="url(#gold)" stroke-width="12" filter="url(#shadow)"/>
+  <text x="540" y="900" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="235" letter-spacing="14" fill="#f4f5f6" stroke="#c6cbd1" stroke-width="5">RPL</text>
+  <path d="M150 930H930L898 1010H182Z" fill="url(#gold)"/>
+  <text x="540" y="995" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="88" font-style="italic" fill="#10223a" letter-spacing="5">SEASON 3</text>
+  <text x="540" y="1090" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="68" fill="#fff" letter-spacing="7">CRICKET LEAGUE</text>
+  <!-- trophy and laurel -->
+  <g transform="translate(540 1160)"><path d="M-15-78H15V-10H-15Z" fill="url(#gold)"/><path d="M-48-70H48V-52H-48Z" fill="#f1c84b"/><path d="M-38-52H38L24 22H-24Z" fill="url(#gold)"/><path d="M-42 22H42L52 42H-52Z" fill="#e7b637"/><path d="M-68 42H68V58H-68Z" fill="#9d6818"/><path d="M-58-58Q-100-48-84 4Q-66 42-24-12M58-58Q100-48 84 4Q66 42 24-12" fill="none" stroke="#e8c54b" stroke-width="9"/></g>
+  <g fill="#dcb84d"><ellipse cx="490" cy="1190" rx="8" ry="18" transform="rotate(-35 490 1190)"/><ellipse cx="590" cy="1190" rx="8" ry="18" transform="rotate(35 590 1190)"/></g>
+</svg>

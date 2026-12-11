@@ -10,7 +10,7 @@ export default function PlayerDetails(){
  const name=player.fullName || [player.firstName,player.surname].filter(Boolean).join(' ');
  const groups=[
   ['Player',{ 'First Name':player.firstName,'Surname':player.surname,'Jersey Name':player.jerseyName,'Jersey Number':player.jerseyNumber}],
-  ['Cricket',{ 'Batting Style':player.battingStyle,'Player Role':player.role,'T-shirt Size':player.tShirtSize}],
+  ['Cricket',{ 'Player Role':player.role,'Batting Style':player.battingStyle,'Bowling Preference':player.bowlingPreference,'T-shirt Size':player.tShirtSize}],
   ['Contact',{ 'Contact Number':player.contactNumber||player.mobile,'WhatsApp Number':player.whatsappNumber}],
   ['Additional',{ 'Additional Field 1':player.additionalField1,'Additional Field 2':player.additionalField2,'Confirmed':player.confirmation,'Status':player.status,'Payment Screenshot':player.paymentScreenshotUrl,'Player Photograph':player.playerPhotoUrl}]
  ];

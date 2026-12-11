@@ -1,11 +1,11 @@
 import { NavLink } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Gavel, IndianRupee, Megaphone, Shirt, ShieldCheck, Smartphone, Trophy, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, Gavel, IndianRupee, Megaphone, Shirt, Smartphone, Trophy, Users } from 'lucide-react';
 
 export default function Home(){
   const organisers=[
-    ['KANDULA RAMESH','99087 39319'],['MARTHA RAGHU','91 80744 49620'],
-    ['THOTA ANIL','91 80962 79108'],['GOLLA SAGAR','91 70755 20389'],
-    ['GOPU MANOJ','91 96524 47173'],['ARUN','91 95429 71627']
+    ['KANDULA RAMESH','99087 39319'],['MARTHA RAGHU','80744 49620'],
+    ['THOTA ANIL','80962 79108'],['GOLLA SAGAR','70755 20389'],
+    ['GOPU MANOJ','96524 47173'],['ARUN','95429 71627']
   ];
 
   return <main>
@@ -16,16 +16,14 @@ export default function Home(){
         <p>Register for RPL Season 3 and take your place on the field. Complete your profile, submit your documents, and get ready to represent.</p>
         <div className="hero-actions">
           <NavLink className="btn primary" to="/register">Register as Player <ArrowRight size={18}/></NavLink>
-          <NavLink className="btn glass" to="/admin/login"><ShieldCheck size={18}/>Admin Portal</NavLink>
         </div>
       </div>
       <div className="hero-panel"><div className="ball"><span></span></div><div className="score-card"><small>RPL SEASON</small><strong>03</strong><span>Official Registration</span></div></div>
     </section>
 
     <section className="season-poster">
-      <div className="poster-emblem"><span>RPL</span><small>RALLAPETA PREMIER LEAGUE</small><b>SEASON 3</b></div>
+      <div className="poster-emblem"><small>RALLAPETA PREMIER LEAGUE</small><b>SEASON 3</b></div>
       <div className="poster-heading">
-        <span>Player Registrations Opening Soon!</span>
         <h2>RALLAPETA PREMIER LEAGUE</h2>
         <p><b>SEASON 3</b> <i>•</i> 2027</p>
       </div>
@@ -56,6 +54,18 @@ export default function Home(){
       </div>
 
       <NavLink className="poster-register" to="/register">Register Now <ArrowRight size={20}/></NavLink>
+    </section>
+
+    <section className="franchise-banner" aria-label="RPL Season 3 Franchises">
+      <div className="franchise-banner-heading"><span>RPL SEASON 3</span><h2>Official Franchises</h2></div>
+      <div className="franchise-strip">
+        <article><img src="/franchises/image-1796976681113.png" alt="RPL franchise 1"/></article>
+        <article><img src="/franchises/image-1796976686019.png" alt="RPL franchise 2"/></article>
+        <article><img src="/franchises/image-1796976710223.png" alt="RPL franchise 3"/></article>
+        <article><img src="/franchises/14fc2ae7-c418-4ba6-8407-a9955c04162b.jpeg" alt="RPL franchise 4"/></article>
+        <article><img src="/franchises/image-1796976914855.png" alt="RPL franchise 5"/></article>
+        <article><img src="/franchises/image.png" alt="RPL franchise 6"/></article>
+      </div>
     </section>
   </main>;
 }

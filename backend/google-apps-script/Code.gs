@@ -7,7 +7,7 @@ const SPREADSHEET_ID = '1WpNKBRJMDO9G7pZibPZiL9mtPv7fJnVSDX4u5LYgrrY';
 const SHEET_NAME = 'Players';
 
 const HEADERS = [
-  'id','firstName','surname','fullName','jerseyName','jerseyNumber','battingStyle','role','tShirtSize','contactNumber','whatsappNumber','paymentScreenshotUrl','playerPhotoUrl','additionalField1','additionalField2','confirmation','status','createdAt','updatedAt'
+  'id','firstName','surname','fullName','jerseyName','jerseyNumber','role','battingStyle','bowlingPreference','tShirtSize','contactNumber','whatsappNumber','paymentScreenshotUrl','playerPhotoUrl','additionalField1','additionalField2','confirmation','status','createdAt','updatedAt'
 ];
 
 function getSheet() {

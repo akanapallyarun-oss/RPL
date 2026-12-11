@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-label="Cricket stadium illustration">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#102f55"/><stop offset="1" stop-color="#0b4e3a"/></linearGradient>
+    <linearGradient id="field" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#4e9c63"/><stop offset="1" stop-color="#1c603c"/></linearGradient>
+    <radialGradient id="spot"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <g opacity=".38" fill="#fff"><rect x="110" y="65" width="8" height="145"/><rect x="410" y="45" width="8" height="165"/><rect x="1180" y="45" width="8" height="165"/><rect x="1480" y="65" width="8" height="145"/><g fill="url(#spot)"><circle cx="110" cy="60" r="75"/><circle cx="410" cy="40" r="75"/><circle cx="1180" cy="40" r="75"/><circle cx="1480" cy="60" r="75"/></g></g>
+  <path d="M0 430 Q800 330 1600 430 L1600 700 L0 700Z" fill="url(#field)" opacity=".9"/>
+  <ellipse cx="800" cy="530" rx="420" ry="105" fill="#d7c7a5" opacity=".42"/>
+  <g transform="translate(1160 185)" fill="#081522" opacity=".92">
+    <circle cx="180" cy="75" r="48"/><path d="M145 120 Q180 105 215 120 L248 285 L112 285Z"/><path d="M112 280 L55 430 L88 438 L145 320Z"/><path d="M248 280 L315 420 L348 408 L275 300Z"/><path d="M235 130 L385 210 L375 235 L220 175Z"/><g fill="#dce5de"><rect x="382" y="205" width="155" height="14" rx="7" transform="rotate(16 382 205)"/><rect x="382" y="205" width="155" height="5" rx="2" transform="rotate(16 382 205)"/></g>
+  </g>
+  <g transform="translate(300 220)" fill="#081522" opacity=".85">
+    <circle cx="90" cy="70" r="42"/><path d="M58 108 Q90 95 122 108 L150 260 L35 260Z"/><path d="M40 255 L5 390 L35 398 L70 270Z"/><path d="M145 255 L190 390 L220 378 L170 268Z"/><path d="M122 125 L215 205 L198 228 L105 160Z"/>
+  </g>
+  <g fill="#fff" opacity=".92"><circle cx="1300" cy="500" r="15"/><path d="M1292 492 Q1300 480 1308 492 L1308 508 Q1300 520 1292 508Z" fill="#c82d34"/></g>
+  <g opacity=".2" stroke="#fff" stroke-width="3" fill="none"><ellipse cx="800" cy="530" rx="520" ry="150"/><ellipse cx="800" cy="530" rx="650" ry="210"/><path d="M800 380V680"/></g>
+</svg>

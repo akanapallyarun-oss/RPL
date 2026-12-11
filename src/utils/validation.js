@@ -11,7 +11,7 @@ export const calculateAge = (dob) => {
 
 export function validatePlayer(form, existingPlayers = []) {
   const errors = {};
-  const required = ['firstName','surname','jerseyName','jerseyNumber','battingStyle','role','tShirtSize','contactNumber','whatsappNumber','confirmation'];
+  const required = ['firstName','surname','jerseyName','jerseyNumber','role','tShirtSize','contactNumber','whatsappNumber','paymentScreenshot','playerPhoto','confirmation'];
 
   required.forEach((field) => {
     if (field === 'confirmation') {
@@ -33,7 +33,7 @@ export function validatePlayer(form, existingPlayers = []) {
   }
 
   if (form.contactNumber && existingPlayers.some((player) =>
-    (player.contactNumber || player.mobile) === form.contactNumber && player.id !== form.id
+    String(player.contactNumber || player.mobile || '').replace(/\D/g,'').slice(-10) === String(form.contactNumber).replace(/\D/g,'').slice(-10) && player.id !== form.id
   )) errors.contactNumber = 'A player with this contact number is already registered';
 
   if (form.jerseyNumber && existingPlayers.some((player) =>
@@ -56,6 +56,12 @@ export function validatePlayer(form, existingPlayers = []) {
     if (form.playerPhoto.size > 5 * 1024 * 1024) {
       errors.playerPhoto = 'Photo must be smaller than 5 MB';
     }
+  }
+  if(['Batsman','All-Rounder','Wicket Keeper'].includes(form.role) && !form.battingStyle){
+    errors.battingStyle='Select a batting style';
+  }
+  if(['Bowler','All-Rounder'].includes(form.role) && !form.bowlingPreference){
+    errors.bowlingPreference='Select a bowling preference';
   }
 
   return errors;
