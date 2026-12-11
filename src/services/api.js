@@ -1,4 +1,5 @@
-const API_BASE_URL = import.meta.env.VITE_GOOGLE_SHEETS_API || import.meta.env.VITE_API_BASE_URL;
+const PUBLIC_GOOGLE_SHEETS_API = 'https://script.google.com/macros/s/AKfycbx5y8DhVn0bHBnKhGaM4-HYbC4ek3m49CwdAp2avnr8JNiJNDiLadDW4LyhdfktPqIvlw/exec';
+const API_BASE_URL = import.meta.env.VITE_GOOGLE_SHEETS_API || import.meta.env.VITE_API_BASE_URL || PUBLIC_GOOGLE_SHEETS_API;
 
 function readFile(file) {
   return new Promise((resolve, reject) => {
