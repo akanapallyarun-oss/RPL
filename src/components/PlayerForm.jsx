@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, LoaderCircle, Upload, XCircle } from 'lucide-react';
+import { CheckCircle2, IndianRupee, LoaderCircle, Smartphone, Upload, XCircle } from 'lucide-react';
 import { validatePlayer } from '../utils/validation';
 
 const initial = {
@@ -146,6 +146,11 @@ export default function PlayerForm({onSubmit,existingPlayers=[]}) {
 
     <section className="form-section">
       <div className="section-title"><span>04</span><div><h3>Upload Documents</h3><p>Attach payment and player photograph</p></div></div>
+      <div className="payment-banner">
+        <div className="payment-brand"><Smartphone size={24}/><div><small>RPL SEASON 3 PAYMENT</small><strong>PhonePe Registration Payment</strong></div></div>
+        <div className="payment-details"><div><small>PhonePe Number</small><strong>9542971627</strong></div><div><small>Registration Fee</small><strong><IndianRupee size={15}/>200</strong></div></div>
+        <p>Send ₹200 using PhonePe to <b>9542971627</b>, then upload the payment screenshot below.</p>
+      </div>
       <div className="form-grid document-details-grid">
         <div className="field upload-field"><label>Payment Screenshot *</label><label className={`upload-box compact ${form.paymentScreenshot?'uploaded':''}`} htmlFor="paymentScreenshot"><Upload/><span><b>{form.paymentScreenshot?.name||'Upload Payment Screenshot'}</b><small>{form.paymentScreenshot?'File selected':'JPG, PNG or PDF • Maximum 5 MB'}</small></span></label><input className="file-input" id="paymentScreenshot" name="paymentScreenshot" type="file" accept=".pdf,image/*" onChange={update}/><small className="error">{errors.paymentScreenshot}</small></div>
         <div className="field upload-field"><label>Player Photograph *</label><label className={`upload-box compact ${form.playerPhoto?'uploaded':''}`} htmlFor="playerPhoto"><Upload/><span><b>{form.playerPhoto?.name||'Upload Player Photograph'}</b><small>{form.playerPhoto?'File selected':'JPG, PNG or WEBP • Maximum 5 MB'}</small></span></label><input className="file-input" id="playerPhoto" name="playerPhoto" type="file" accept="image/jpeg,image/png,image/webp" onChange={update}/><small className="error">{errors.playerPhoto}</small></div>

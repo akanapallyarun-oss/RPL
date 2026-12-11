@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Menu, ShieldCheck, Trophy, X } from 'lucide-react';
+import { Menu, ShieldCheck, X } from 'lucide-react';
 
 export default function Navbar({ authenticated, onLogout }) {
   const [open, setOpen] = useState(false);
@@ -10,7 +10,7 @@ export default function Navbar({ authenticated, onLogout }) {
     <header className="navbar">
       <div className="nav-inner">
         <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark"><Trophy size={22}/></span>
+          <span className="brand-mark"><b>RPL</b></span>
           <span><b>Rallapeta Premier League</b><small>Official Player Registry</small></span>
         </NavLink>
         <button className="menu-button" aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open?<X/>:<Menu/>}</button>
