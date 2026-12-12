@@ -46,6 +46,11 @@ button,input,select,textarea{font-family:inherit}
 @media(min-width:681px) and (max-width:900px){.registration-page{padding-left:16px!important;padding-right:16px!important}.registration-page .registration-poster{height:220px!important}.registration-page .registration-title-block{grid-template-columns:1fr!important}.registration-page .registration-info-strip{width:100%!important}.registration-page .radio-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.registration-page .radio-card-grid.two-columns{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:680px){.registration-page{width:100%!important;padding:10px 8px 32px!important}.registration-page .registration-topbar{width:100%!important;margin:0 0 8px!important}.registration-page .registration-poster{width:100%!important;height:190px!important;max-height:190px!important;margin:0 0 12px!important;border-radius:10px!important}.registration-page .registration-poster img{height:190px!important;max-height:190px!important;object-fit:cover!important;object-position:center 44%!important}.registration-page .registration-heading{width:100%!important;margin:0 0 12px!important}.registration-page .registration-title-block{grid-template-columns:1fr!important;padding:14px!important}.registration-page .registration-info-strip{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important}.registration-page .registration-info-strip div{min-width:0!important;padding:9px 4px!important}.registration-page .content-shell{width:100%!important;padding:6px!important}.registration-page .registration-form{gap:10px!important}.registration-page .registration-progress-banner{grid-template-columns:repeat(4,minmax(0,1fr))!important}.registration-page .form-section{width:100%!important;padding:12px!important}.registration-page .form-grid{grid-template-columns:1fr!important;gap:8px!important}.registration-page .radio-card-grid,.registration-page .radio-card-grid.two-columns{grid-template-columns:1fr!important;gap:7px!important}.registration-page .radio-card{height:auto!important;min-height:48px!important;padding:9px 10px!important}.registration-page .radio-card b{font-size:12px!important}.registration-page .upload-box.compact{height:82px!important}.registration-page .form-actions{flex-direction:column-reverse!important}.registration-page .form-actions .btn{width:100%!important;min-width:0!important}.registration-page .confirm-row{padding:11px!important}.registration-page .success-modal-backdrop{padding:12px!important}.registration-page .success-modal{width:calc(100% - 24px)!important}}
 
+/* RPL top logo replacement */
+.registration-rpl-logo{width:220px!important;min-height:112px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;border:1.5px solid #d8b45a!important;border-radius:16px!important;background:linear-gradient(145deg,#071f35,#16834b)!important;color:#fff!important;box-shadow:0 14px 32px rgba(7,31,53,.16)!important;text-align:center!important}.registration-rpl-logo span{font-family:Georgia,"Times New Roman",serif!important;font-size:34px!important;font-weight:900!important;line-height:1!important;letter-spacing:2px!important}.registration-rpl-logo small{margin-top:7px!important;font-size:7.5px!important;font-weight:900!important;letter-spacing:.7px!important}.registration-rpl-logo strong{margin-top:5px!important;color:#d8b45a!important;font-size:11px!important;letter-spacing:1px!important}.registration-info-strip{display:none!important}
+@media(max-width:900px){.registration-rpl-logo{width:100%!important;min-height:96px!important}.registration-title-block{grid-template-columns:1fr!important}.registration-rpl-logo{max-width:260px!important;margin:0 auto!important}}
+@media(max-width:680px){.registration-rpl-logo{width:100%!important;max-width:none!important;min-height:88px!important}.registration-rpl-logo span{font-size:30px!important}.registration-rpl-logo small{font-size:7px!important}}
+
 /* RPL logo mark placement */
 .brand-mark{display:grid!important;place-items:center!important;border-radius:50%!important;background:linear-gradient(145deg,#16834b,#0b5f39)!important;border:2px solid #d8b45a!important;box-shadow:0 8px 18px rgba(22,131,75,.18)!important}.brand-mark b{color:#fff!important;font-family:Georgia,"Times New Roman",serif!important;font-size:14px!important;line-height:1!important;letter-spacing:.5px!important}.brand{gap:10px!important}.brand>span:last-child{min-width:0!important;justify-content:center!important}.brand>span:last-child b{font-size:18px!important;white-space:nowrap!important}.brand>span:last-child small{font-size:10px!important;white-space:nowrap!important}.footer-rpl-mark{width:40px!important;height:40px!important;flex:0 0 40px!important;border:2px solid #d8b45a!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:linear-gradient(145deg,#16834b,#0b5f39)!important;color:#fff!important;font-family:Georgia,"Times New Roman",serif!important;font-size:11px!important;font-weight:900!important;letter-spacing:.5px!important}
 @media(max-width:680px){.brand-mark{width:40px!important;height:40px!important}.brand-mark b{font-size:12px!important}.brand>span:last-child b{font-size:12.5px!important}.brand>span:last-child small{font-size:8px!important}.footer-rpl-mark{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:10px!important}}
@@ -137,3 +142,98 @@ button,input,select,textarea{font-family:inherit}
 /* Fixed validation toast */
 .validation-toast{position:fixed!important;z-index:6000!important;top:88px!important;left:50%!important;transform:translateX(-50%)!important;box-sizing:border-box!important;width:min(520px,calc(100vw - 28px))!important;min-height:68px!important;display:grid!important;grid-template-columns:40px minmax(0,1fr) 32px!important;align-items:center!important;gap:10px!important;padding:10px 12px!important;border:1px solid #f1c4c4!important;border-radius:12px!important;background:#fff!important;box-shadow:0 16px 42px rgba(92,25,25,.18)!important}.validation-toast-icon{width:38px!important;height:38px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#fff0f0!important;color:#c74747!important;font-size:19px!important;font-weight:900!important}.validation-toast>div:nth-child(2){display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}.validation-toast b{color:#8b2525!important;font-size:12px!important}.validation-toast span{color:#4d6060!important;font-size:12px!important;line-height:1.35!important}.validation-toast button{width:32px!important;height:32px!important;border:0!important;border-radius:8px!important;background:#f5f7f6!important;color:#697b86!important;font-size:20px!important;line-height:1!important;cursor:pointer!important}
 @media(max-width:680px){.validation-toast{top:76px!important;min-height:64px!important;padding:8px 10px!important}.validation-toast span{font-size:11.5px!important}}
+/* Registration page: payment details replace the poster at the top */
+
+.registration-page .registration-payment-top {
+  width: 100%;
+  max-width: 100%;
+  margin: 10px 0 16px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.registration-page .registration-payment-top .payment-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 680px) {
+  .registration-page .registration-payment-top {
+    margin: 8px 0 12px;
+    padding: 12px;
+  }
+
+  .registration-page .registration-payment-top .payment-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Footer alignment */
+.footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.footer-brand-text b {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.footer-brand-text small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+.footer > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 20px 12px;
+    gap: 14px;
+  }
+
+  .footer-brand {
+    gap: 10px;
+  }
+
+  .footer-brand-text b {
+    font-size: 15px;
+  }
+
+  .footer-brand-text small {
+    font-size: 11px;
+  }
+
+  .footer > p {
+    font-size: 13px;
+  }
+}

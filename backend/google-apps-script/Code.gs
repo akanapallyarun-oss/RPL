@@ -99,10 +99,9 @@ function doPost(e) {
       const payload = request.body || {};
       const duplicate = players.find(player =>
         (payload.contactNumber && String(player.contactNumber).replace(/\D/g, '').slice(-10) === String(payload.contactNumber).replace(/\D/g, '').slice(-10)) ||
-        (payload.email && String(player.email || '').trim().toLowerCase() === String(payload.email).trim().toLowerCase()) ||
-        (payload.jerseyNumber && String(player.jerseyNumber) === String(payload.jerseyNumber))
+        (payload.email && String(player.email || '').trim().toLowerCase() === String(payload.email).trim().toLowerCase())
       );
-      if (duplicate) throw new Error('A player with this email, contact number, or jersey number is already registered');
+      if (duplicate) throw new Error('A player with this email or contact number is already registered');
 
       const now = new Date().toISOString();
       const player = Object.assign({}, payload, {
@@ -132,10 +131,9 @@ function doPost(e) {
         const payload = request.body || {};
         const duplicate = players.find(player => String(player.id) !== id &&
           ((payload.contactNumber && String(player.contactNumber).replace(/\D/g, '').slice(-10) === String(payload.contactNumber).replace(/\D/g, '').slice(-10)) ||
-           (payload.email && String(player.email || '').trim().toLowerCase() === String(payload.email).trim().toLowerCase()) ||
-           (payload.jerseyNumber && String(player.jerseyNumber) === String(payload.jerseyNumber)))
+           (payload.email && String(player.email || '').trim().toLowerCase() === String(payload.email).trim().toLowerCase()))
         );
-        if (duplicate) throw new Error('Another player already uses this email, contact number, or jersey number');
+        if (duplicate) throw new Error('Another player already uses this email or contact number');
 
         const updated = Object.assign({}, existing, payload, {
           id,
