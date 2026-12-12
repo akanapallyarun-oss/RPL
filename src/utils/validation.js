@@ -33,10 +33,6 @@ export function validatePlayer(form, existingPlayers = []) {
     String(player.contactNumber || player.mobile || '').replace(/\D/g,'').slice(-10) === String(form.contactNumber).replace(/\D/g,'').slice(-10) && player.id !== form.id
   )) errors.contactNumber = 'A player with this contact number is already registered';
 
-  if (form.jerseyNumber && existingPlayers.some((player) =>
-    String(player.jerseyNumber) === String(form.jerseyNumber) && player.id !== form.id
-  )) errors.jerseyNumber = 'This jersey number is already registered';
-
   if (form.paymentScreenshot && form.paymentScreenshot instanceof File) {
     if (!['image/jpeg','image/png','image/webp','application/pdf'].includes(form.paymentScreenshot.type)) {
       errors.paymentScreenshot = 'Payment screenshot must be JPG, PNG, WEBP or PDF';
